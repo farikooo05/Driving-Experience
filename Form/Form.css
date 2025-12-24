@@ -1,0 +1,198 @@
+/* =====================
+   THEME VARIABLES
+===================== */
+:root {
+    --bg-page: #1b1b1b;
+    --bg-card: #2a2a2a;
+    --bg-input: #333333;
+    --accent: #ff4d79;
+    --accent-soft: #ff6b91;
+    --text-main: #f1f1f1;
+    --text-muted: #b5b5b5;
+    --border: #3a3a3a;
+}
+
+/* =====================
+   GLOBAL
+===================== */
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =====================
+   HEADER
+===================== */
+header {
+    background-color: #111;
+    padding: 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.6px;
+}
+
+/* =====================
+   MAIN LAYOUT (FIXED)
+===================== */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 520px;
+}
+
+/* =====================
+   FORM CARD
+===================== */
+.form-container {
+    background-color: var(--bg-card);
+    padding: 32px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+}
+
+/* =====================
+   LABELS
+===================== */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-soft);
+}
+
+/* =====================
+   INPUTS & SELECTS
+===================== */
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* =====================
+   BUTTON
+===================== */
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background-color: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+button:hover {
+    background-color: var(--accent-soft);
+    transform: translateY(-1px);
+}
+
+/* =====================
+   SUMMARY BUTTON
+===================== */
+.summary-button {
+    display: block;
+    margin-top: 20px;
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    background-color: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    border: 1px solid var(--accent);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.summary-button:hover {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+    padding: 25px;
+    background-color: #111;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--accent-soft);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    .form-container {
+        padding: 24px;
+    }
+
+    .summary-button {
+        display: none;
+    }
+}

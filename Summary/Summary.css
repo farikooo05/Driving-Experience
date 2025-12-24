@@ -1,0 +1,403 @@
+/* =====================
+   DARK THEME VARIABLES
+===================== */
+:root {
+    --bg-page: #1b1b1b;
+    --bg-card: #2a2a2a;
+    --bg-card-soft: #303030;
+    --accent: #ff4d79;        /* pink accent */
+    --accent-soft: #ff6b91;
+    --text-main: #f1f1f1;
+    --text-muted: #b5b5b5;
+    --border: #3a3a3a;
+}
+
+/* =====================
+   GENERAL
+===================== */
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    text-align: center;
+}
+
+/* =====================
+   HEADER
+===================== */
+header h1 {
+    margin: 0;
+    padding: 28px;
+    font-size: 36px;
+    color: var(--accent);
+    background-color: #111;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* =====================
+   TITLES
+===================== */
+h2 {
+    margin: 45px 0 15px;
+    color: var(--accent-soft);
+    font-weight: 600;
+}
+
+/* =====================
+   TOTAL DISTANCE CARD
+===================== */
+#total-distance-section {
+    background-color: var(--bg-card);
+    padding: 30px;
+    margin: 35px auto;
+    max-width: 420px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+#total-distance {
+    font-size: 40px;
+    font-weight: 800;
+    color: #4ade80; /* soft green */
+}
+
+/* =====================
+   TABLE
+===================== */
+#experience-table-wrapper {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 15px;
+}
+
+#experience-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+#experience-table thead th {
+    background-color: #141414;
+    color: var(--accent-soft);
+    padding: 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border);
+}
+
+#experience-table tbody td {
+    padding: 14px;
+    font-size: 14px;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border);
+}
+
+#experience-table tbody tr:nth-child(even) {
+    background-color: var(--bg-card-soft);
+}
+
+#experience-table tbody tr:hover {
+    background-color: #3a1f28;
+    transition: background-color 0.25s ease;
+}
+
+/* =====================
+   CHARTS (2x2 GRID)
+===================== */
+#charts-wrapper {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.chart-container {
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =====================
+   BACK TO FORM BUTTON
+===================== */
+.back-button-wrapper {
+    margin: 50px auto 60px;
+    text-align: center;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 14px;
+    background-color: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.back-button:hover {
+    background-color: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* =====================
+   TABLE ACTION BUTTONS
+===================== */
+.edit-btn,
+.delete-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+/* EDIT */
+.edit-btn {
+    color: #60a5fa;                  /* soft blue */
+    border-color: #60a5fa;
+}
+
+.edit-btn:hover {
+    background-color: #60a5fa;
+    color: #0f172a;
+}
+
+/* DELETE */
+.delete-btn {
+    color: #fb7185;                  /* soft red/pink */
+    border-color: #fb7185;
+    margin-left: 6px;
+}
+
+.delete-btn:hover {
+    background-color: #fb7185;
+    color: #1b1b1b;
+}
+
+/* =====================
+   FILTERS PANEL (DARK THEME MATCH)
+===================== */
+
+#filters-panel {
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+    margin: 40px auto 30px;
+    max-width: 1200px;
+}
+
+/* Header */
+.filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.filters-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Total filtered distance */
+.total-box {
+    background-color: var(--bg-card-soft);
+    padding: 14px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    text-align: right;
+}
+
+.total-box div {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.total-box strong {
+    font-size: 28px;
+    font-weight: 800;
+    color: #4ade80; /* same green as total-distance */
+}
+
+/* Grid */
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+}
+
+/* Labels */
+.filters-grid label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+}
+
+/* Inputs & selects */
+.filters-grid select,
+.filters-grid input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: #141414;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.filters-grid select:focus,
+.filters-grid input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Actions */
+.filters-actions {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Apply */
+#applyFilters {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    background-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#applyFilters:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255,77,121,0.35);
+}
+
+/* Reset */
+#resetFilters {
+    padding: 10px 20px;
+    border-radius: 12px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#resetFilters:hover {
+    color: var(--text-main);
+    border-color: var(--accent-soft);
+}
+
+/* Back link */
+.filters-actions a {
+    margin-left: auto;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.filters-actions a:hover {
+    text-decoration: underline;
+}
+
+
+/* Back to form button - end of page */
+.back-button-wrapper.end {
+    margin: 40px 0 60px;
+    text-align: center;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid #7c8cff;
+    color: #7c8cff;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.back-button:hover {
+    background: #7c8cff;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+
+canvas {
+    max-width: 260px;
+    max-height: 260px;
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 900px) {
+    #charts-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #experience-table thead {
+        display: none;
+    }
+
+    #experience-table tbody tr {
+        display: block;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background-color: var(--bg-card);
+    }
+
+    #experience-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    #experience-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--accent-soft);
+    }
+}
