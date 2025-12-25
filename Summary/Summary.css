@@ -26,15 +26,26 @@ body {
 /* =====================
    HEADER
 ===================== */
-header h1 {
-    margin: 0;
-    padding: 28px;
-    font-size: 36px;
-    color: var(--accent);
-    background-color: #111;
-    letter-spacing: 0.6px;
-    border-bottom: 1px solid var(--border);
+header {
+    background-color: transparent;
+    padding: 30px 20px 10px;
+    border-bottom: none;
 }
+
+header h1 {
+    margin: 0 auto;
+    max-width: 520px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
 
 /* =====================
    TITLES
@@ -129,6 +140,10 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.chart-container.chart-line {
+    margin-bottom: 30px;
 }
 
 /* =====================
@@ -352,6 +367,8 @@ h2 {
     text-decoration: none;
     transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
+
+
 
 .back-button:hover {
     background: #7c8cff;

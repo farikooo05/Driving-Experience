@@ -50,6 +50,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ":id" => $_POST['id']
     ]);
 
+    /* Update maneuvers */
+    $conn->prepare("
+        DELETE FROM driving_experience_maneuver 
+        WHERE driving_experience_id = ?
+    ")->execute([$_POST['id']]);
+
+    if (!empty($_POST['maneuvers'])) {
+        $stmtM = $conn->prepare("
+            INSERT INTO driving_experience_maneuver
+            (driving_experience_id, maneuver_id)
+            VALUES (?, ?)
+        ");
+
+        foreach ($_POST['maneuvers'] as $mid) {
+            $stmtM->execute([$_POST['id'], $mid]);
+        }
+    }
+
+
     header("Location: Summary.php");
     exit;
 }

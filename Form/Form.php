@@ -6,6 +6,8 @@ $weatherList = $conn->query("SELECT id, label FROM weather")->fetchAll(PDO::FETC
 $trafficList = $conn->query("SELECT id, label FROM traffic")->fetchAll(PDO::FETCH_ASSOC);
 $visibilityList = $conn->query("SELECT id, label FROM visibility")->fetchAll(PDO::FETCH_ASSOC);
 $roadList = $conn->query("SELECT id, label FROM road")->fetchAll(PDO::FETCH_ASSOC);
+$maneuverList = $conn->query("SELECT id, label FROM maneuver")->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -93,6 +95,17 @@ $roadList = $conn->query("SELECT id, label FROM road")->fetchAll(PDO::FETCH_ASSO
                         </option>
                     <?php endforeach; ?>
                 </select>
+
+                <label>Maneuvers (Optional)</label>
+                <div class="checkbox-group">
+                    <?php foreach ($maneuverList as $m): ?>
+                        <label>
+                            <input type="checkbox" name="maneuvers[]" value="<?= $m['id'] ?>">
+                            <?= htmlspecialchars($m['label']) ?>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+
 
                 <!-- Submit -->
                 <button type="submit">Submit</button>

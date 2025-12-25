@@ -1,7 +1,5 @@
 <?php
-
-class DrivingExperience
-{
+class DrivingExperience {
     public int $id;
     public string $date;
     public string $startTime;
@@ -11,9 +9,9 @@ class DrivingExperience
     public string $traffic;
     public string $visibility;
     public string $road;
+    public ?string $maneuvers;
 
-    public function __construct(array $row)
-    {
+    public function __construct(array $row) {
         $this->id = (int)$row['id'];
         $this->date = $row['date'];
         $this->startTime = $row['start_time'];
@@ -23,5 +21,6 @@ class DrivingExperience
         $this->traffic = $row['traffic_name'];
         $this->visibility = $row['visibility_name'];
         $this->road = $row['road_name'];
+        $this->maneuvers = $row['maneuvers'] ?? null;
     }
 }

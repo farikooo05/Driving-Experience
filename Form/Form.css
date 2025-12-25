@@ -29,19 +29,25 @@ body {
    HEADER
 ===================== */
 header {
-    background-color: #111;
-    padding: 24px;
-    text-align: center;
-    border-bottom: 1px solid var(--border);
+    background-color: transparent;
+    padding: 30px 20px 10px;
+    border-bottom: none;
 }
 
 header h1 {
-    margin: 0;
-    font-size: 34px;
+    margin: 0 auto;
+    max-width: 520px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    font-size: 28px;
     font-weight: 600;
     color: var(--accent);
-    letter-spacing: 0.6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
+
 
 /* =====================
    MAIN LAYOUT (FIXED)
@@ -159,26 +165,43 @@ button:hover {
    FOOTER
 ===================== */
 footer {
-    padding: 25px;
-    background-color: #111;
-    border-top: 1px solid var(--border);
-    text-align: center;
+    background-color: transparent;
+    border-top: none;
+    padding: 10px 20px 30px;
 }
 
 footer p {
-    margin: 5px 0;
-    font-size: 14px;
-    font-weight: 500;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
 }
 
 footer a {
-    color: var(--accent);
-    text-decoration: none;
+    color: var(--accent-soft);
+    font-weight: 500;
 }
+
 
 footer a:hover {
     color: var(--accent-soft);
 }
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
 
 /* =====================
    RESPONSIVE

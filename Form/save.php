@@ -39,6 +39,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ":road" => $_POST["road"]
     ]);
 
+    $experienceId = $conn->lastInsertId();
+
+    if (!empty($_POST['maneuvers'])) {
+    $stmtM = $conn->prepare("
+        INSERT INTO driving_experience_maneuver
+        (driving_experience_id, maneuver_id)
+        VALUES (?, ?)
+    ");
+
+    foreach ($_POST['maneuvers'] as $mid) {
+        $stmtM->execute([$experienceId, $mid]);
+    }
+}
+
+
     header("Location: ../Summary/Summary.php");
     exit;
 }

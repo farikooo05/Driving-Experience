@@ -72,3 +72,67 @@ function makeChart(canvasId, dataObj) {
     }
   });
 }
+
+fetch("get_evolution_data.php")
+  .then(res => res.json())
+  .then(data => {
+
+    const dates = data.map(d => d.date);
+    const distances = data.map(d => parseFloat(d.mileage));
+    const times = data.map(d => parseFloat(d.hours));
+
+    // DISTANCE CHART
+    new Chart(document.getElementById("distanceChart"), {
+      type: "line",
+      data: {
+        labels: dates,
+        datasets: [{
+          label: "Distance Driven (km)",
+          data: distances,
+          borderColor: "#ff4d79",
+          backgroundColor: "rgba(255,77,121,0.15)",
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: "Distance Driven per Date"
+          }
+        }
+      }
+    });
+
+    // TIME CHART
+    new Chart(document.getElementById("timeChart"), {
+      type: "line",
+      data: {
+        labels: dates,
+        datasets: [{
+          label: "Time Driven (hours)",
+          data: times,
+          borderColor: "#ff4d79",
+          backgroundColor: "rgba(255,77,121,0.15)",
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: "Time Driven per Date"
+          }
+        }
+      }
+    });
+
+  })
+  .catch(err => console.error(err));
+

@@ -3,20 +3,24 @@ require_once "../lib/db.php";
 require_once "../lib/DrivingExperience.php";
 
 
-/* Fetch all driving experiences WITH JOIN to show names */
 $stmt = $conn->query("
     SELECT de.*, 
            w.label AS weather_name,
            t.label AS traffic_name,
            v.label AS visibility_name,
-           r.label AS road_name
+           r.label AS road_name,
+           GROUP_CONCAT(m.label SEPARATOR ', ') AS maneuvers
     FROM driving_experience de
     JOIN weather w ON de.weather_id = w.id
     JOIN traffic t ON de.traffic_id = t.id
     JOIN visibility v ON de.visibility_id = v.id
     JOIN road r ON de.road_id = r.id
-    ORDER BY date DESC
+    LEFT JOIN driving_experience_maneuver dem ON dem.driving_experience_id = de.id
+    LEFT JOIN maneuver m ON m.id = dem.maneuver_id
+    GROUP BY de.id
+    ORDER BY de.date DESC
 ");
+
 
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -143,6 +147,7 @@ $_SESSION['id_map'] = [];
                     <th>Traffic</th>
                     <th>Visibility</th>
                     <th>Road</th>
+                    <th>Maneuvers</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
@@ -164,6 +169,7 @@ $_SESSION['id_map'] = [];
                                 <td data-label="Traffic"><?= htmlspecialchars($e->traffic) ?></td>
                                 <td data-label="Visibility"><?= htmlspecialchars($e->visibility) ?></td>
                                 <td data-label="Road"><?= htmlspecialchars($e->road) ?></td>
+                                <td data-label="Maneuvers"><?= htmlspecialchars($e->maneuvers ?? '—') ?></td>
                                 <td>
                                     <a href="edit.php?token=<?= $token ?>" class="edit-btn">Edit</a> |
                                     <a href="delete.php?token=<?= $token ?>"
@@ -180,22 +186,37 @@ $_SESSION['id_map'] = [];
             </table>
         </div>
 
-            <h2>Driving Conditions Distribution</h2>
+        <h2>Driving Evolution</h2>
 
-            <div id="charts-wrapper">
-                <div class="chart-container">
-                    <canvas id="weatherChart"></canvas>
-                </div>
-                <div class="chart-container">
-                    <canvas id="trafficChart"></canvas>
-                </div>
-                <div class="chart-container">
-                    <canvas id="visibilityChart"></canvas>
-                </div>
-                <div class="chart-container">
-                    <canvas id="roadChart"></canvas>
-                </div>
+        <div id="evolution-charts">
+            <div class="chart-container chart-line">
+                <canvas id="distanceChart"></canvas>
             </div>
+
+            <div class="chart-container chart-line">
+                <canvas id="timeChart"></canvas>
+            </div>
+        </div>
+
+
+
+        <h2>Driving Conditions Distribution</h2>
+
+        <div id="charts-wrapper">
+            <div class="chart-container chart-pie">
+                <canvas id="weatherChart"></canvas>
+            </div>
+            <div class="chart-container chart-pie">
+                <canvas id="trafficChart"></canvas>
+            </div>
+            <div class="chart-container chart-pie">
+                <canvas id="visibilityChart"></canvas>
+            </div>
+            <div class="chart-container chart-pie">
+                <canvas id="roadChart"></canvas>
+            </div>
+        </div>
+
     </section>
 
     <div class="back-button-wrapper end">

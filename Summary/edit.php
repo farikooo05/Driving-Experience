@@ -12,15 +12,32 @@ $stmt = $conn->prepare("SELECT * FROM driving_experience WHERE id = ?");
 $stmt->execute([$id]);
 $exp = $stmt->fetch(PDO::FETCH_ASSOC);
 
+
+
 if (!$exp) {
     die("Record not found");
 }
+
+$maneuverList = $conn->query("SELECT id, label FROM maneuver")->fetchAll(PDO::FETCH_ASSOC);
+
+$selectedManeuvers = $conn->prepare("
+    SELECT maneuver_id
+    FROM driving_experience_maneuver
+    WHERE driving_experience_id = ?
+");
+$selectedManeuvers->execute([$id]);
+
+$selectedIds = array_column(
+    $selectedManeuvers->fetchAll(PDO::FETCH_ASSOC),
+    'maneuver_id'
+);
 
 /* Fetch select lists */
 $weatherList = $conn->query("SELECT id, label FROM weather")->fetchAll(PDO::FETCH_ASSOC);
 $trafficList = $conn->query("SELECT id, label FROM traffic")->fetchAll(PDO::FETCH_ASSOC);
 $visibilityList = $conn->query("SELECT id, label FROM visibility")->fetchAll(PDO::FETCH_ASSOC);
 $roadList = $conn->query("SELECT id, label FROM road")->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -83,6 +100,20 @@ $roadList = $conn->query("SELECT id, label FROM road")->fetchAll(PDO::FETCH_ASSO
             </option>
         <?php endforeach; ?>
     </select>
+
+    <label>Maneuvers</label>
+    <div class="checkbox-group">
+        <?php foreach ($maneuverList as $m): ?>
+            <label>
+                <input type="checkbox"
+                    name="maneuvers[]"
+                    value="<?= $m['id'] ?>"
+                    <?= in_array($m['id'], $selectedIds) ? 'checked' : '' ?>>
+                <?= htmlspecialchars($m['label']) ?>
+            </label>
+        <?php endforeach; ?>
+    </div>
+
 
     <button type="submit">Update</button>
 </form>
